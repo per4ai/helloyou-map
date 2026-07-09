@@ -80,9 +80,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Together — Stay close to the people you love" },
       { name: "description", content: "A warm, easy-to-use app that helps seniors keep in touch with friends and family through a friendly map, chat, and voice." },
       { property: "og:title", content: "Together — Stay close to the people you love" },
-      { property: "og:description", content: "A warm, easy-to-use app that helps seniors keep in touch with friends and family." },
+      { property: "og:description", content: "A warm, easy-to-use app that helps seniors keep in touch with friends and family through a friendly map, chat, and voice." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Together — Stay close to the people you love" },
+      { name: "twitter:description", content: "A warm, easy-to-use app that helps seniors keep in touch with friends and family through a friendly map, chat, and voice." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/0543ee34-779c-46e7-90eb-0cc769e9f75f/id-preview-69bba3ae--0af8929a-b648-46c0-a5e1-7d5503b53ff5.lovable.app-1783610217084.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/0543ee34-779c-46e7-90eb-0cc769e9f75f/id-preview-69bba3ae--0af8929a-b648-46c0-a5e1-7d5503b53ff5.lovable.app-1783610217084.png" },
     ],
     links: [
       {
@@ -90,7 +94,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "stylesheet", href: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
   shellComponent: RootShell,

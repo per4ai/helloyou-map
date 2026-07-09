@@ -20,7 +20,7 @@ function ResetPasswordPage() {
     setLoading(false);
     if (error) return toast.error(error.message);
     toast.success("Password updated!");
-    router.navigate({ to: "/" });
+    router.navigate({ to: "/home" });
   };
 
   return (

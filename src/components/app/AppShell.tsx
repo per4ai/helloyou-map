@@ -24,7 +24,7 @@ export function AppShell({
         <div className="mx-auto flex w-full max-w-4xl items-center justify-between gap-3 px-4 py-3">
           {showHome ? (
             <Link
-              to="/"
+              to="/home"
               className="inline-flex items-center gap-2 rounded-2xl bg-secondary px-4 py-3 text-lg font-semibold text-secondary-foreground hover:bg-secondary/80"
               aria-label="Go home"
             >

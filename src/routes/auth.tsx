@@ -25,7 +25,7 @@ function AuthPage() {
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
-      if (data.user) router.navigate({ to: "/" });
+      if (data.user) router.navigate({ to: "/home" });
     });
   }, [router]);
 
@@ -45,7 +45,7 @@ function AuthPage() {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
       }
-      router.navigate({ to: "/" });
+      router.navigate({ to: "/home" });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
@@ -64,7 +64,7 @@ function AuthPage() {
       return;
     }
     if (result.redirected) return;
-    router.navigate({ to: "/" });
+    router.navigate({ to: "/home" });
   };
 
   const forgot = async () => {
@@ -151,7 +151,7 @@ function AuthPage() {
         </div>
 
         <p className="mt-6 text-center text-sm text-muted-foreground">
-          By continuing you agree to our friendly community rules. <Link to="/" className="underline">Back home</Link>
+          By continuing you agree to our friendly community rules. <Link to="/home" className="underline">Back home</Link>
         </p>
       </div>
     </div>

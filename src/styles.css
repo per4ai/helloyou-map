@@ -62,26 +62,27 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  /* Warm, senior-friendly palette. Large-type + high contrast. */
+  --radius: 1rem;
+  --background: oklch(0.985 0.012 85);
+  --foreground: oklch(0.22 0.03 45);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.22 0.03 45);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --popover-foreground: oklch(0.22 0.03 45);
+  --primary: oklch(0.55 0.16 45);
+  --primary-foreground: oklch(0.99 0.005 85);
+  --secondary: oklch(0.93 0.04 90);
+  --secondary-foreground: oklch(0.28 0.05 50);
+  --muted: oklch(0.94 0.02 85);
+  --muted-foreground: oklch(0.42 0.03 55);
+  --accent: oklch(0.72 0.14 155);
+  --accent-foreground: oklch(0.15 0.02 155);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.99 0.005 85);
+  --border: oklch(0.86 0.02 80);
+  --input: oklch(0.9 0.02 80);
+  --ring: oklch(0.55 0.16 45);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -98,7 +99,17 @@
 }
 
 .dark {
-  --background: oklch(0.129 0.042 264.695);
+  --background: oklch(0.2 0.02 50);
+  --foreground: oklch(0.98 0.01 85);
+  --card: oklch(0.26 0.02 50);
+  --card-foreground: oklch(0.98 0.01 85);
+  --primary: oklch(0.75 0.15 60);
+  --primary-foreground: oklch(0.15 0.02 50);
+  --border: oklch(0.4 0.02 50);
+  --input: oklch(0.35 0.02 50);
+}
+
+.dark-unused {
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
   --card-foreground: oklch(0.984 0.003 247.858);
@@ -140,5 +151,28 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-size: 20px;
+    line-height: 1.6;
   }
+
+  h1 { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; }
+  h2 { font-size: 1.75rem; font-weight: 700; }
+  h3 { font-size: 1.35rem; font-weight: 600; }
+  button, a { min-height: 3rem; }
+}
+
+/* Leaflet default marker fix + friendly styles */
+.leaflet-container { font-family: inherit; font-size: 1rem; }
+.senior-marker {
+  border-radius: 9999px;
+  border: 4px solid var(--primary);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  overflow: hidden;
+  background: white;
+}
+.senior-marker img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.senior-marker-fallback {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%; background: var(--primary); color: var(--primary-foreground);
+  font-weight: 700; font-size: 1.5rem;
 }

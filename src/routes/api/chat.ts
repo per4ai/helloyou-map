@@ -19,7 +19,7 @@ export const Route = createFileRoute("/api/chat")({
         const result = streamText({
           model: gateway("google/gemini-3.6-flash"),
           system: typeof body.system === "string" ? body.system : undefined,
-          messages: convertToModelMessages(body.messages as UIMessage[]),
+          messages: await convertToModelMessages(body.messages as UIMessage[]),
         });
 
         return result.toUIMessageStreamResponse({

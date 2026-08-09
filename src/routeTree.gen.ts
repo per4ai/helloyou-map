@@ -19,6 +19,7 @@ import { Route as AuthenticatedPeopleRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedMessagesRouteImport } from './routes/_authenticated/messages'
 import { Route as AuthenticatedMapRouteImport } from './routes/_authenticated/map'
 import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
+import { Route as AuthenticatedPupsenIndexRouteImport } from './routes/_authenticated/pupsen.index'
 import { Route as AuthenticatedMessagesIndexRouteImport } from './routes/_authenticated/messages.index'
 import { Route as AuthenticatedMessagesContactIdRouteImport } from './routes/_authenticated/messages.$contactId'
 
@@ -71,6 +72,12 @@ const AuthenticatedHomeRoute = AuthenticatedHomeRouteImport.update({
   path: '/home',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPupsenIndexRoute =
+  AuthenticatedPupsenIndexRouteImport.update({
+    id: '/pupsen/',
+    path: '/pupsen/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedMessagesIndexRoute =
   AuthenticatedMessagesIndexRouteImport.update({
     id: '/',
@@ -96,6 +103,7 @@ export interface FileRoutesByFullPath {
   '/api/chat': typeof ApiChatRoute
   '/messages/$contactId': typeof AuthenticatedMessagesContactIdRoute
   '/messages/': typeof AuthenticatedMessagesIndexRoute
+  '/pupsen/': typeof AuthenticatedPupsenIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -108,6 +116,7 @@ export interface FileRoutesByTo {
   '/api/chat': typeof ApiChatRoute
   '/messages/$contactId': typeof AuthenticatedMessagesContactIdRoute
   '/messages': typeof AuthenticatedMessagesIndexRoute
+  '/pupsen': typeof AuthenticatedPupsenIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -123,6 +132,7 @@ export interface FileRoutesById {
   '/api/chat': typeof ApiChatRoute
   '/_authenticated/messages/$contactId': typeof AuthenticatedMessagesContactIdRoute
   '/_authenticated/messages/': typeof AuthenticatedMessagesIndexRoute
+  '/_authenticated/pupsen/': typeof AuthenticatedPupsenIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -138,6 +148,7 @@ export interface FileRouteTypes {
     | '/api/chat'
     | '/messages/$contactId'
     | '/messages/'
+    | '/pupsen/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/api/chat'
     | '/messages/$contactId'
     | '/messages'
+    | '/pupsen'
   id:
     | '__root__'
     | '/'
@@ -164,6 +176,7 @@ export interface FileRouteTypes {
     | '/api/chat'
     | '/_authenticated/messages/$contactId'
     | '/_authenticated/messages/'
+    | '/_authenticated/pupsen/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -246,6 +259,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedHomeRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/pupsen/': {
+      id: '/_authenticated/pupsen/'
+      path: '/pupsen'
+      fullPath: '/pupsen/'
+      preLoaderRoute: typeof AuthenticatedPupsenIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/messages/': {
       id: '/_authenticated/messages/'
       path: '/'
@@ -284,6 +304,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedMessagesRoute: typeof AuthenticatedMessagesRouteWithChildren
   AuthenticatedPeopleRoute: typeof AuthenticatedPeopleRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
+  AuthenticatedPupsenIndexRoute: typeof AuthenticatedPupsenIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -292,6 +313,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedMessagesRoute: AuthenticatedMessagesRouteWithChildren,
   AuthenticatedPeopleRoute: AuthenticatedPeopleRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
+  AuthenticatedPupsenIndexRoute: AuthenticatedPupsenIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

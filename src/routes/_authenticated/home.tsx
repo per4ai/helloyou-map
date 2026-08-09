@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Users, Map, MessageCircle, Settings } from "lucide-react";
+import { Users, Map, MessageCircle, Settings, Dog } from "lucide-react";
 import { AppShell, HelpButton } from "@/components/app/AppShell";
 
 export const Route = createFileRoute("/_authenticated/home")({
@@ -8,6 +8,7 @@ export const Route = createFileRoute("/_authenticated/home")({
 });
 
 const tiles = [
+  { to: "/pupsen", label: "Pupsen", desc: "Talk with your dog friend", icon: Dog, color: "bg-primary text-primary-foreground" },
   { to: "/people", label: "My people", desc: "See your friends and family", icon: Users, color: "bg-primary text-primary-foreground" },
   { to: "/map", label: "Map", desc: "Where your people are", icon: Map, color: "bg-accent text-accent-foreground" },
   { to: "/messages", label: "Messages", desc: "Read and send messages", icon: MessageCircle, color: "bg-secondary text-secondary-foreground" },

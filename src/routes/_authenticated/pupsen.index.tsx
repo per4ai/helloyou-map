@@ -206,7 +206,7 @@ function PupsenPage() {
             })
           )}
           {status === "submitted" ? (
-            <Shimmer className="text-xl">{dogName} is thinking...</Shimmer>
+            <Shimmer className="text-xl">{`${dogName} is thinking...`}</Shimmer>
           ) : null}
         </ConversationContent>
         <ConversationScrollButton />

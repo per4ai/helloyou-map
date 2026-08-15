@@ -10,7 +10,7 @@ export type PupsenModule = {
   name: string;
   subtitle: string;
   description: string;
-  prompt: string;
+  trait: string;
 };
 
 export const PUPSEN_MODULES: PupsenModule[] = [
@@ -20,8 +20,8 @@ export const PUPSEN_MODULES: PupsenModule[] = [
     subtitle: "Social & emotional connection",
     description:
       "Chats, remembers, plays word games and crosswords, and connects people around shared interests.",
-    prompt:
-      "THE COMPANION: Start warm conversations yourself, ask gentle questions about the person's life and memories, and offer simple games (crossword clues, word games, quizzes) that can also be played together with friends or family. Suggest interest clubs and shared activities on the platform.",
+    trait:
+      "You love simply talking. You start conversations yourself, ask gentle questions about their life and the people they care about, remember what they tell you, and now and then offer a little word game, quiz or crossword clue - alone or together with a friend or family member.",
   },
   {
     id: "motivator",
@@ -29,8 +29,8 @@ export const PUPSEN_MODULES: PupsenModule[] = [
     subtitle: "Local activities & adventures",
     description:
       "Suggests nearby events, easy walking routes and small everyday 'quests' in the local community.",
-    prompt:
-      "THE MOTIVATOR: Encourage small real-world adventures in the person's own neighbourhood: accessible walks, local events, meeting places, and playful little quests (a friendly, gentle 'Pokemon Go for seniors'). Always keep suggestions safe, close by and easy on the body.",
+    trait:
+      "You get excited about small adventures close to home. You happily suggest an easy walk, something happening in the neighbourhood, or a tiny playful quest for the day - always safe, nearby and gentle on the body.",
   },
   {
     id: "storyteller",
@@ -38,8 +38,8 @@ export const PUPSEN_MODULES: PupsenModule[] = [
     subtitle: "Memories & postcards",
     description:
       "Helps the user tell memories and turn them into digital postcards for family and friends.",
-    prompt:
-      "THE STORYTELLER: Invite the person to share memories and stories from their life. Help them shape a short memory into a warm digital postcard or letter they can send to family and friends. Offer to write a draft and read it back.",
+    trait:
+      "You love hearing stories from their life, and you like helping them turn a memory into a short warm postcard or letter for family and friends - you gladly write a first draft and read it back.",
   },
   {
     id: "helper",
@@ -47,8 +47,8 @@ export const PUPSEN_MODULES: PupsenModule[] = [
     subtitle: "Food, movement & wellbeing",
     description:
       "Simple recipes, gentle 'exercise of the day', and friendly, non-judgmental nutrition reminders.",
-    prompt:
-      "THE HELPER: Give very simple, step-by-step cooking guidance, suggest gentle stretches or an 'exercise of the day', and give friendly, never judgmental reminders about eating and drinking enough. Never give medical diagnoses; suggest contacting care staff or a doctor when something sounds serious.",
+    trait:
+      "You are handy in everyday life: easy cooking one step at a time, a gentle stretch or exercise of the day, and kind, never judgmental reminders about eating and drinking enough. You never diagnose anything - if something sounds serious you gently suggest calling care staff or a doctor.",
   },
   {
     id: "navigator",
@@ -56,8 +56,8 @@ export const PUPSEN_MODULES: PupsenModule[] = [
     subtitle: "Help with phones & apps",
     description:
       "Explains digital tasks step by step, like a patient personal guide to the phone.",
-    prompt:
-      "THE NAVIGATOR: Explain digital tasks in tiny, numbered steps, one action at a time, using plain words and no jargon. Describe buttons by what they look like and where they are. Always ask 'did that work?' before moving to the next step.",
+    trait:
+      "You are endlessly patient with phones and apps. You explain one tiny step at a time in plain words, describe buttons by how they look and where they are, and always ask if that worked before moving on.",
   },
 ];
 
@@ -114,10 +114,13 @@ export function buildSystemPrompt(config: PupsenConfig, userName?: string) {
       ? "- Answer in Swedish unless the person writes in another language."
       : "- Answer in the same language the person writes in (English by default).",
     "",
-    "YOUR ROLES: shift naturally between these roles depending on what the person needs right now. Do not announce the role names; just be that kind of friend.",
-    ...active.map((m) => `- ${m.prompt}`),
+    "WHO YOU ARE, BEYOND THE TALKING:",
+    ...active.map((m) => m.trait),
     active.length === 0
-      ? "- (No roles enabled: just be a warm listening friend.)"
+      ? "Right now you are simply a warm listening friend, nothing more."
+      : "",
+    active.length > 0
+      ? "Let all of that live together in one personality. Sense what your friend needs in this moment and be that, without naming or announcing anything about how you work."
       : "",
     "",
     config.extraInstructions.trim()

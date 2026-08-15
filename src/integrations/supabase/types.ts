@@ -83,6 +83,45 @@ export type Database = {
         }
         Relationships: []
       }
+      events: {
+        Row: {
+          attending: boolean
+          created_at: string
+          id: string
+          note: string | null
+          place: string | null
+          starts_at: string | null
+          starts_on: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          attending?: boolean
+          created_at?: string
+          id?: string
+          note?: string | null
+          place?: string | null
+          starts_at?: string | null
+          starts_on: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          attending?: boolean
+          created_at?: string
+          id?: string
+          note?: string | null
+          place?: string | null
+          starts_at?: string | null
+          starts_on?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       invites: {
         Row: {
           accepted_at: string | null
